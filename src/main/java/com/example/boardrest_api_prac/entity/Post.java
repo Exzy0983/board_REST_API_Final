@@ -10,6 +10,7 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 import org.hibernate.annotations.CreationTimestamp;
+import org.hibernate.annotations.UpdateTimestamp;
 
 import java.time.LocalDateTime;
 
@@ -28,6 +29,10 @@ public class Post {
     private String content; // 게시글 내용
 
     @CreationTimestamp
-    private LocalDateTime createdTime; // 게시글 생성일자
+    private LocalDateTime createTime; // 게시글 생성일자
+
+    @UpdateTimestamp
+    private LocalDateTime updateTime; // 게시글 수정일자
+
     private int viewCount; // 게시글 조회수
 }

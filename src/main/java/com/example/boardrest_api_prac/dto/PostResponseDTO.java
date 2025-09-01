@@ -17,6 +17,7 @@ public class PostResponseDTO {
     private String title;
     private String author;
     private String content;
-    private LocalDateTime createdTime;
+    private LocalDateTime createTime;
+    private LocalDateTime updateTime;
     private int viewCount;
 }

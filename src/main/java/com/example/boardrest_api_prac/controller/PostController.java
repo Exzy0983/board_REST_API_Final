@@ -15,6 +15,7 @@ import java.util.List;
 
 @RestController
 @AllArgsConstructor
+
 public class PostController {
     private final PostService postService;
 

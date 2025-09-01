@@ -74,7 +74,8 @@ public class PostService {
         data.setTitle(entity.getTitle());
         data.setAuthor(entity.getAuthor());
         data.setContent(entity.getContent());
-        data.setCreatedTime(entity.getCreatedTime());
+        data.setCreateTime(entity.getCreateTime());
+        data.setUpdateTime(entity.getUpdateTime());
         data.setViewCount(entity.getViewCount());
         return data;
     }
