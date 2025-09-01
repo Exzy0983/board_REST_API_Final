@@ -6,6 +6,8 @@ import com.example.boardrest_api_prac.service.PostService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.responses.ApiResponses;
+import io.swagger.v3.oas.annotations.security.SecurityRequirement;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import lombok.AllArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -15,12 +17,14 @@ import java.util.List;
 
 @RestController
 @AllArgsConstructor
-
+@RequestMapping("/api/posts")
+@Tag(name = "게시판", description = "게시글 관리 API")
+@SecurityRequirement(name = "bearerAuth")
 public class PostController {
     private final PostService postService;
 
     // 게시글 생성
-    @PostMapping("/api/posts")
+    @PostMapping
     @Operation(summary = "게시글 생성", description = "새로운 게시글을 생성합니다")
     @ApiResponses(value = {
             @ApiResponse(responseCode = "201", description = "게시글 생성 성공"),
@@ -32,7 +36,7 @@ public class PostController {
     }
 
     // 게시글 1개 조회
-    @GetMapping("/api/posts/{id}")
+    @GetMapping("/{id}")
     @Operation(summary = "게시글 단일 조회", description = "게시글을 1개만 조회합니다")
     @ApiResponses(value = {
             @ApiResponse(responseCode = "200", description = "조회 성공"),
@@ -44,7 +48,7 @@ public class PostController {
     }
 
     // 게시글 전체 조회
-    @GetMapping("/api/posts")
+    @GetMapping
     @Operation(summary = "게시글 전체 조회", description = "모든 게시글을 조회합니다")
     @ApiResponses(value = {
             @ApiResponse(responseCode = "200", description = "조회 성공"),
@@ -56,7 +60,7 @@ public class PostController {
     }
 
     // 게시글 수정
-    @PutMapping("/api/posts/{id}")
+    @PutMapping("/{id}")
     @Operation(summary = "게시글 수정", description = "게시글을 수정합니다")
     @ApiResponses(value = {
             @ApiResponse(responseCode = "200", description = "수정 성공"),
@@ -68,7 +72,7 @@ public class PostController {
     }
 
     // 게시글 삭제
-    @DeleteMapping("/api/posts/{id}")
+    @DeleteMapping("/{id}")
     @Operation(summary = "게시글 삭제", description = "게시글을 삭제합니다")
     @ApiResponses(value = {
             @ApiResponse(responseCode = "204", description = "삭제 성공"),

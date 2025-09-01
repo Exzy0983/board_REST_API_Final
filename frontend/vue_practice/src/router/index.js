@@ -1,10 +1,11 @@
 import { createRouter, createWebHistory } from "vue-router";
 
-
 import Home from '@/views/Home.vue'
 import CreatePost from "@/views/CreatePost.vue";
 import PostDetail from "@/views/PostDetail.vue";
 import EditPost from "@/views/EditPost.vue";
+import Login from '@/views/Login.vue'
+import Signup from "@/views/Signup.vue";
 
 const routes = [
   {
@@ -26,6 +27,16 @@ const routes = [
     path: '/posts/:id/edit',  
     name: 'EditPost',
     component: EditPost
+  },
+  {
+    path: '/signup',  
+    name: 'Signup',
+    component: Signup
+  },
+  {
+    path: '/login',  
+    name: 'Login',
+    component: Login
   },
 ]
 

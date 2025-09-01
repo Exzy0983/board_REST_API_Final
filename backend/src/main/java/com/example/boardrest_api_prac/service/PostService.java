@@ -5,13 +5,14 @@ import com.example.boardrest_api_prac.dto.PostResponseDTO;
 import com.example.boardrest_api_prac.entity.Post;
 import com.example.boardrest_api_prac.repository.PostRepository;
 import lombok.AllArgsConstructor;
+import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
 import java.util.List;
 
 @Service
-@AllArgsConstructor
+@RequiredArgsConstructor
 public class PostService {
 
     private final PostRepository postRepository;
